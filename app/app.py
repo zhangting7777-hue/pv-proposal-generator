@@ -39,7 +39,7 @@ ORANGE = RGBColor(0xFF, 0x8C, 0x00)
 DARK   = RGBColor(0x0A, 0x1A, 0x2F)
 ACCENT = RGBColor(0x00, 0xC8, 0x7A)
 
-FONT = "Microsoft YaHei"
+FONT = "Noto Sans CJK SC"
 SLIDE_W = 16256000
 SLIDE_H = 9144000
 
@@ -335,7 +335,7 @@ def generate_word(data, params):
         run.font.size = DocxPt(size)
         run.font.bold = True
         run.font.color.rgb = NAVY_D
-        run.font.name = "Microsoft YaHei"
+        run.font.name = "Noto Sans CJK SC"
         return p
 
     def para(text, size=11, color=None, bold=False, italic=False):
@@ -346,7 +346,7 @@ def generate_word(data, params):
         run.font.italic = italic
         if color:
             run.font.color.rgb = color
-        run.font.name = "Microsoft YaHei"
+        run.font.name = "Noto Sans CJK SC"
         return p
 
     # ---- 封面 ----
@@ -356,14 +356,14 @@ def generate_word(data, params):
     run.font.size = DocxPt(28)
     run.font.bold = True
     run.font.color.rgb = NAVY_D
-    run.font.name = "Microsoft YaHei"
+    run.font.name = "Noto Sans CJK SC"
 
     p2 = doc.add_paragraph()
     p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run2 = p2.add_run(company)
     run2.font.size = DocxPt(20)
     run2.font.color.rgb = GREY_D
-    run2.font.name = "Microsoft YaHei"
+    run2.font.name = "Noto Sans CJK SC"
 
     para("福建鑫科新能源科技有限公司", size=14, color=GREY_D)
     para("鑫科新能源｜省心更省钱", size=12, color=GREEN_D, italic=True)
@@ -398,7 +398,7 @@ def generate_word(data, params):
             p_cell.alignment = WD_ALIGN_PARAGRAPH.LEFT
             run = p_cell.runs[0] if p_cell.runs else p_cell.add_run()
             run.font.size = DocxPt(10)
-            run.font.name = "Microsoft YaHei"
+            run.font.name = "Noto Sans CJK SC"
             if ci == 0:
                 run.font.color.rgb = GREY_D
             elif ri == 8:  # 年综合收益高亮
@@ -426,7 +426,7 @@ def generate_word(data, params):
         r.font.bold = True
         r.font.color.rgb = WHITE_D
         r.font.size = DocxPt(9)
-        r.font.name = "Microsoft YaHei"
+        r.font.name = "Noto Sans CJK SC"
 
     for ri, y in enumerate(show_y):
         yd = data["years"][y-1]
@@ -444,7 +444,7 @@ def generate_word(data, params):
             p_c.alignment = WD_ALIGN_PARAGRAPH.CENTER if ci > 0 else WD_ALIGN_PARAGRAPH.LEFT
             r = p_c.runs[0]
             r.font.size = DocxPt(9)
-            r.font.name = "Microsoft YaHei"
+            r.font.name = "Noto Sans CJK SC"
             r.font.color.rgb = NAVY_D
 
     para("计算公式说明：总投资(万元)=装机容量(kW)×单价(元/瓦)×0.1；"
@@ -473,7 +473,7 @@ def generate_word(data, params):
             p_c.alignment = WD_ALIGN_PARAGRAPH.LEFT
             r = p_c.runs[0]
             r.font.size = DocxPt(10)
-            r.font.name = "Microsoft YaHei"
+            r.font.name = "Noto Sans CJK SC"
             if ri == 0:
                 r.font.bold = True
                 r.font.color.rgb = WHITE_D
@@ -504,11 +504,11 @@ def generate_word(data, params):
         r1.font.bold = True
         r1.font.color.rgb = NAVY_D
         r1.font.size = DocxPt(10)
-        r1.font.name = "Microsoft YaHei"
+        r1.font.name = "Noto Sans CJK SC"
         r2 = p_h.add_run(desc)
         r2.font.color.rgb = GREY_D
         r2.font.size = DocxPt(10)
-        r2.font.name = "Microsoft YaHei"
+        r2.font.name = "Noto Sans CJK SC"
 
     doc.add_paragraph()
 
